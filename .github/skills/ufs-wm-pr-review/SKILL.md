@@ -113,3 +113,33 @@ Then give a compact checklist grouped into:
 4. `N/A`
 
 Cite concrete evidence for every item. Include PR numbers or URLs, commit SHAs, file names, check names, review names, and machine names where available. End with code-manager reminders, especially `bl_date.conf` for baseline-changing PRs.
+
+## Project-board status recommendations
+
+When asked to evaluate whether this PR belongs in `ufs-community` project 70, also apply the `ufs-wm-pr-project-status` skill. Use the review results above as the prerequisite evidence; do not duplicate the review workflow in the project-board skill.
+
+## Combined Copilot code review
+
+When a PR has project status `Review`, or a code manager explicitly requests it, perform a combined code review that covers the WM PR and every linked subcomponent PR, recursively.
+
+The Copilot assistant performing this skill must itself review the actual code diffs of the WM PR and all linked subcomponent PRs. The GitHub-requested WM-level Copilot review does not, by itself, cover nested subcomponent diffs; checking or requesting it is not a substitute for this combined review. An assistant review in this session is not the same as a GitHub-submitted review.
+
+For the combined review:
+
+1. Use `ufs-wm-pr-project-status` to identify that the PR is in `Review`, or accept the code-manager request as the trigger.
+2. Inventory the WM diff and every linked subcomponent PR, recursively, and reconcile them with changed gitlinks to discover omissions. Record each PR's base and head SHA and the SHA actually pinned by its parent.
+3. Retrieve and read the complete PR diff for WM and each component, including all pages and relevant surrounding code, tests, and nested submodule changes. Review against the PR's base and head; flag any mismatch between the reviewed head and the parent's pinned SHA. Do not assume a gitlink-only diff contains the component's code.
+4. Independently review each diff for substantive bugs, regressions, incorrect scientific or computational behavior, and missing tests. Review the integrated changes across component boundaries, including interfaces, metadata, data flow, and configuration, as well as SHA and branch consistency.
+5. Check the existing GitHub-requested WM Copilot review separately. Do not request a GitHub review or publish findings unless explicitly authorized.
+6. Report findings with severity, affected PR, file and line, explanation of impact, and evidence. Include a coverage list with reviewed PRs and SHAs, plus any inaccessible, truncated, or otherwise unreviewed diffs. Mark the combined review incomplete if any required component cannot be reviewed; never substitute a readiness checklist or another review request for examining the code.
+7. Recheck recorded head SHAs before reporting. If a reviewed PR has changed, review the new changes or report the affected coverage as stale.
+8. Do not request or submit an approval, merge, label change, or status change as part of the combined review unless explicitly instructed.
+
+The combined review should conclude with:
+
+- GitHub-requested WM Copilot-review status, separately from this assistant's review
+- WM and subcomponent PR coverage and reviewed SHAs
+- blocking findings
+- non-blocking findings
+- unresolved/inaccessible repositories or PRs
+- recommended next action

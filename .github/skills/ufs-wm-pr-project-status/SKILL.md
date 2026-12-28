@@ -11,6 +11,12 @@ Use `ufs-wm-pr-review` to determine whether review prerequisites pass or remain 
 
 Do not change project fields, add labels, edit the PR, or post comments unless the user explicitly requests the action. A recommendation must identify the current status, recommended status, evidence, and reason for any status change.
 
+## Review-status code review
+
+When a PR is in `Review`, or a code manager requests a review, use the combined Copilot review procedure in `ufs-wm-pr-review`: the assistant must review the actual WM and linked subcomponent code diffs, recursively. A GitHub-requested WM-only Copilot review is not a substitute.
+
+The project status may remain `Review` while the combined review is ongoing or until blockers are resolved. After the combined review is complete, route the PR to `Schedule` only when every applicable review criterion passes; otherwise route it back to `Pre-testing required`, `Waiting for reviews (subcomponent)`, `Review`, or `Not Ready` based on the specific unmet requirement.
+
 ## Status priority
 
 Evaluate status rules in this order. The first applicable rule determines the status:
